@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protein Synthesis & Mutations - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+
+        .dna-base {
+            display: inline-flex;
+            width: 30px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            border-radius: 4px;
+            margin: 2px;
+        }
+
+        .base-A { background-color: #ef4444; } /* Red */
+        .base-T { background-color: #3b82f6; } /* Blue */
+        .base-C { background-color: #10b981; } /* Green */
+        .base-G { background-color: #f59e0b; } /* Orange */
+        .base-U { background-color: #8b5cf6; } /* Purple */
+
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            min-height: 40px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .drop-zone:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .label-pill {
+            cursor: grab;
+            padding: 4px 12px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin: 4px;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .label-pill:active { cursor: grabbing; }
+        .label-pill:hover { background: #2563eb; transform: translateY(-1px); }
+
+        .correct { background-color: #10b981 !important; border-color: #10b981 !important; color: white !important; font-size: 0.875rem !important; }
+        .incorrect { background-color: #ef4444 !important; border-color: #ef4444 !important; color: white !important; font-size: 0.875rem !important; }
+
+        .stage-item {
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            transition: all 0.2s;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .stage-item:hover { border-color: #3b82f6; background: #f0f9ff; }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800 pb-20">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">🧬</div>
+                <h1 class="text-2xl font-bold text-blue-600">Protein Synthesis</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#objectives" class="hover:text-blue-600">Objectives</a>
+                <a href="#importance" class="hover:text-blue-600">Importance</a>
+                <a href="#labeling" class="hover:text-blue-600">Diagram</a>
+                <a href="#sequencing" class="hover:text-blue-600">Sequence</a>
+                <a href="#mutations" class="hover:text-blue-600">Mutations</a>
+                <a href="#pku" class="hover:text-blue-600 font-bold text-blue-600">PKU Case Study</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 pt-10 space-y-12">
+        
+        <!-- Learning Objectives & Intro -->
+        <section id="objectives" class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="card p-8 bg-blue-600 text-white">
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Learning Objectives
+                </h2>
+                <ul class="space-y-3 opacity-90">
+                    <li>• To describe protein synthesis.</li>
+                    <li>• To explain how the structure of DNA affects the protein made.</li>
+                    <li>• To describe how genetic variants may influence phenotype.</li>
+                </ul>
+                <div class="mt-8 pt-6 border-t border-blue-400">
+                    <p class="text-sm font-semibold uppercase tracking-wider mb-2">Keywords</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Protein synthesis</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Amino acids</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Ribosomes</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Codon</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">mRNA</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">tRNA (Carrier)</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Polypeptide chains</span>
+                        <span class="bg-white/20 px-2 py-1 rounded text-xs">Mutation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h2 class="text-3xl font-bold text-slate-900">What is Protein Synthesis?</h2>
+                <p class="text-lg text-slate-600">
+                    Protein synthesis is vital for the <strong>repair of tissues</strong>, <strong>growth</strong>, and the production of biological molecules such as <strong>enzymes</strong> and <strong>hormones</strong>.
+                </p>
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded">
+                    <p class="text-sm text-amber-900 leading-relaxed">
+                        During protein synthesis, <strong>amino acids</strong> join to make <strong>polypeptide chains</strong> which then fold to form specific proteins. The <strong>sequence</strong> of amino acids is crucial; if it changes, the protein will fold into a different shape.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <div class="p-4 bg-white rounded-lg border text-center">
+                        <span class="block text-2xl font-bold text-blue-600">20</span>
+                        <span class="text-xs uppercase text-slate-500 font-bold">Standard Amino Acids</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border text-center">
+                        <span class="block text-2xl font-bold text-blue-600">3</span>
+                        <span class="text-xs uppercase text-slate-500 font-bold">Bases code for 1 Amino Acid</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Importance Section -->
+        <section id="importance" class="card p-8 border-l-8 border-blue-500">
+            <h2 class="text-2xl font-bold mb-6">Why is Protein Shape Essential?</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-5 bg-blue-50 rounded-xl">
+                    <div class="text-3xl mb-2">🧪</div>
+                    <h3 class="font-bold text-blue-900 mb-2">Enzymes</h3>
+                    <p class="text-sm text-blue-800">Biological catalysts that speed up reactions. Shape must match the substrate perfectly.</p>
+                </div>
+                <div class="p-5 bg-blue-50 rounded-xl">
+                    <div class="text-3xl mb-2">🩸</div>
+                    <h3 class="font-bold text-blue-900 mb-2">Hormones</h3>
+                    <p class="text-sm text-blue-800">Chemical messengers that travel in the blood. Shape determines the target cell receptor match.</p>
+                </div>
+                <div class="p-5 bg-blue-50 rounded-xl">
+                    <div class="text-3xl mb-2">🛡️</div>
+                    <h3 class="font-bold text-blue-900 mb-2">Antibodies</h3>
+                    <p class="text-sm text-blue-800">Proteins produced by the immune system to recognize and neutralize foreign pathogens.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Diagram Labeling -->
+        <section id="labeling" class="card p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold">Biological Model of Synthesis</h2>
+                <p class="text-slate-500">Correctly identify the components shown in the cell model. Correct labels will stick.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 items-start">
+                <div id="labelBank" class="flex flex-wrap md:flex-col bg-slate-50 p-4 rounded-xl">
+                    <div class="label-pill" draggable="true" data-id="dna">DNA Double Helix</div>
+                    <div class="label-pill" draggable="true" data-id="nucleus">Nucleus</div>
+                    <div class="label-pill" draggable="true" data-id="mrna">mRNA Molecule</div>
+                    <div class="label-pill" draggable="true" data-id="ribosome">Ribosome</div>
+                    <div class="label-pill" draggable="true" data-id="trna">tRNA (Carrier)</div>
+                    <div class="label-pill" draggable="true" data-id="amino">Amino Acid</div>
+                    <div class="label-pill" draggable="true" data-id="polypeptide">Growing Protein</div>
+                </div>
+
+                <div class="md:col-span-3 relative bg-white border rounded-xl p-4 overflow-hidden min-h-[450px]">
+                    <svg viewBox="0 0 600 400" class="w-full h-full">
+                        <rect width="600" height="400" fill="#f8fafc" />
+                        <path d="M220,10 A200,200 0 0,0 20,210 L10,210 L10,190 L20,190 A180,180 0 0,1 200,10 Z" fill="#eff6ff" stroke="#bfdbfe" />
+                        <rect x="215" y="100" width="10" height="20" fill="#f8fafc" stroke="#bfdbfe" />
+                        <rect x="170" y="190" width="20" height="10" fill="#f8fafc" stroke="#bfdbfe" />
+                        <g transform="translate(40,40)">
+                            <path d="M0,0 Q20,40 40,0 T80,0" stroke="#3b82f6" fill="none" stroke-width="2" />
+                            <path d="M0,20 Q20,-20 40,20 T80,20" stroke="#3b82f6" fill="none" stroke-width="2" />
+                            <path d="M80,0 Q100,30 120,0" stroke="#3b82f6" fill="none" stroke-width="2" />
+                            <path d="M80,20 Q100,-10 120,20" stroke="#3b82f6" fill="none" stroke-width="2" />
+                            <path d="M90,10 H130" stroke="#8b5cf6" fill="none" stroke-width="2" stroke-dasharray="2" />
+                        </g>
+                        <path d="M140,110 Q190,110 220,140 T300,320" stroke="#8b5cf6" fill="none" stroke-width="3" stroke-dasharray="4" />
+                        <g transform="translate(320, 280)">
+                            <ellipse cx="80" cy="60" rx="90" ry="35" fill="#cbd5e1" />
+                            <ellipse cx="80" cy="85" rx="70" ry="20" fill="#94a3b8" />
+                            <rect x="50" y="20" width="12" height="35" fill="#475569" rx="2" />
+                            <circle cx="56" cy="10" r="7" fill="#10b981" />
+                            <rect x="85" y="20" width="12" height="35" fill="#475569" rx="2" opacity="0.6" />
+                            <circle cx="91" cy="5" r="7" fill="#f43f5e" />
+                        </g>
+                        <g transform="translate(370, 240)">
+                            <circle cx="0" cy="0" r="6" fill="#10b981" />
+                            <circle cx="-10" cy="-12" r="6" fill="#3b82f6" />
+                            <circle cx="-5" cy="-25" r="6" fill="#f59e0b" />
+                            <circle cx="10" cy="-35" r="6" fill="#ef4444" />
+                        </g>
+                    </svg>
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="absolute top-[40px] left-[20px] drop-zone w-36 h-10 pointer-events-auto" data-target="dna">Drop Here</div>
+                        <div class="absolute top-[180px] left-[40px] drop-zone w-32 h-10 pointer-events-auto" data-target="nucleus">Drop Here</div>
+                        <div class="absolute top-[140px] left-[200px] drop-zone w-32 h-10 pointer-events-auto" data-target="mrna">Drop Here</div>
+                        <div class="absolute top-[340px] left-[350px] drop-zone w-36 h-10 pointer-events-auto" data-target="ribosome">Drop Here</div>
+                        <div class="absolute top-[280px] left-[430px] drop-zone w-32 h-10 pointer-events-auto" data-target="trna">Drop Here</div>
+                        <div class="absolute top-[220px] left-[430px] drop-zone w-32 h-10 pointer-events-auto" data-target="amino">Drop Here</div>
+                        <div class="absolute top-[190px] left-[320px] drop-zone w-36 h-10 pointer-events-auto" data-target="polypeptide">Drop Here</div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="checkLabels()" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 shadow-md">Check Completion</button>
+                <button onclick="resetLabels()" class="px-8 py-3 bg-slate-200 text-slate-700 rounded-lg font-bold hover:bg-slate-300">Reset</button>
+            </div>
+        </section>
+
+        <!-- Arranging Task: Stages of Protein Synthesis -->
+        <section id="sequencing" class="card p-8 bg-slate-50 border border-slate-200">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold">Sequencing the Stages</h2>
+                <p class="text-slate-500 italic">"What are the stages in protein synthesis?"</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 flex items-center text-slate-600 uppercase tracking-wide text-xs">
+                        Scrambled Stages
+                    </h3>
+                    <div id="scrambledStages" class="space-y-2"></div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 flex items-center text-blue-600 uppercase tracking-wide text-xs">
+                        The Order of Synthesis
+                    </h3>
+                    <div id="finalOrder" class="space-y-2 p-4 bg-white border-2 border-dashed border-blue-200 rounded-xl min-h-[300px]"></div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="checkSequence()" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 shadow-md">Validate Process</button>
+                <button onclick="resetSequence()" class="px-8 py-3 bg-slate-200 text-slate-700 rounded-lg font-bold hover:bg-slate-300">Reset Task</button>
+            </div>
+            <p id="sequenceFeedback" class="mt-4 text-center font-bold hidden"></p>
+        </section>
+
+        <!-- Detailed Mutations Section -->
+        <section id="mutations" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900">Mutation & Genetic Variation</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto mt-2">
+                    A <strong>mutation</strong> is a random change in the structure of the DNA during cell division.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Substitution -->
+                <div class="card p-6 border-t-4 border-amber-400">
+                    <h3 class="font-bold text-lg mb-4">1. Substitution</h3>
+                    <div class="flex space-x-1 mb-4 overflow-x-auto">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-G">G</div>
+                        <div class="dna-base base-A">A</div>
+                    </div>
+                    <div class="text-center text-slate-400 mb-2">⬇</div>
+                    <div class="flex space-x-1 mb-4">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-C border-2 border-amber-600">C</div>
+                        <div class="dna-base base-A">A</div>
+                    </div>
+                    <p class="text-sm text-slate-700">
+                        One base is swapped. Since several triplets can code for the <strong>same amino acid</strong>, the protein structure may not change.
+                    </p>
+                </div>
+
+                <!-- Insertion -->
+                <div class="card p-6 border-t-4 border-blue-400">
+                    <h3 class="font-bold text-lg mb-4">2. Insertion</h3>
+                    <div class="flex space-x-1 mb-4">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-G">G</div>
+                        <div class="dna-base base-A">A</div>
+                    </div>
+                    <div class="text-center text-slate-400 mb-2">⬇</div>
+                    <div class="flex space-x-1 mb-4">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-T border-2 border-blue-600">T</div>
+                        <div class="dna-base base-G">G</div>
+                        <div class="dna-base base-A">A</div>
+                    </div>
+                    <p class="text-sm text-slate-700">
+                        An extra base is added. This alters the <strong>triplet code framing</strong> for every amino acid following the mutation.
+                    </p>
+                </div>
+
+                <!-- Deletion -->
+                <div class="card p-6 border-t-4 border-red-400">
+                    <h3 class="font-bold text-lg mb-4">3. Deletion</h3>
+                    <div class="flex space-x-1 mb-4">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-G">G</div>
+                        <div class="dna-base base-A">A</div>
+                    </div>
+                    <div class="text-center text-slate-400 mb-2">⬇</div>
+                    <div class="flex space-x-1 mb-4">
+                        <div class="dna-base base-C">C</div>
+                        <div class="dna-base base-A border-2 border-red-600">A</div>
+                    </div>
+                    <p class="text-sm text-slate-700">
+                        A base is removed. If mutations occur in <strong>gametes</strong> (egg/sperm), they can be passed on as genetic disorders like cystic fibrosis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6 bg-slate-900 text-white">
+                    <h4 class="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                        <span>🧪</span> Effects of Mutations
+                    </h4>
+                    <ul class="text-sm space-y-2 opacity-90">
+                        <li>• <strong>Most mutations:</strong> Are harmless and do not affect phenotype.</li>
+                        <li>• <strong>Lethal mutations:</strong> Result in cell death or inability to reproduce.</li>
+                        <li>• <strong>Evolutionary mutations:</strong> Enable organisms to survive better in changing environments.</li>
+                    </ul>
+                </div>
+                <div class="card p-6 bg-indigo-50 border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900 mb-2 flex items-center gap-2">
+                        <span>🧬</span> Non-Coding DNA
+                    </h4>
+                    <p class="text-indigo-800 text-sm">
+                        More than <strong>98%</strong> of the human genome does not encode proteins. However, variations in these areas may affect how genes are <strong>expressed</strong> by switching them on or off.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Study: PKU Progress Check -->
+        <section id="pku" class="card p-8 bg-white border-2 border-blue-100">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-blue-900">
+                <span>📋</span> Progress Check: PKU Case Study
+            </h2>
+            
+            <!-- PKU CONTEXT FROM LESSON -->
+            <div class="mb-8 p-6 bg-blue-50/50 rounded-xl border border-blue-100 text-slate-700 text-sm leading-relaxed">
+                <p class="mb-4">
+                    <strong>PKU (Phenylketonuria)</strong> is a rare genetic disease caused by the mutation of the gene coding for the <strong>enzyme PAH</strong>. This mutation causes a building up of the amino acid <strong>phenylalanine</strong> which can damage the brain and nervous system.
+                </p>
+                <p>
+                    The diagram below shows the base sequence in the DNA of a <strong>normal person</strong> and a <strong>patient with PAH</strong>. Use the sequence comparison to answer the progress check questions.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-8">
+                <div class="p-4 bg-slate-900 rounded-lg text-xs font-mono overflow-x-auto text-white">
+                    <div class="flex justify-between items-center mb-2 px-1">
+                        <p class="text-slate-400 uppercase tracking-widest text-[10px]">Normal DNA Sequence (PAH Gene)</p>
+                        <span class="text-[9px] text-blue-400 font-bold">NORMAL ENZYME</span>
+                    </div>
+                    <div class="flex space-x-1 mb-6">
+                        <span class="base-C p-1 w-6 h-6 inline-flex justify-center items-center rounded">C</span>
+                        <span class="base-A p-1 w-6 h-6 inline-flex justify-center items-center rounded">A</span>
+                        <span class="base-G p-1 w-6 h-6 inline-flex justify-center items-center rounded">G</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                        <span class="base-C p-1 w-6 h-6 inline-flex justify-center items-center rounded">C</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="base-G p-1 w-6 h-6 inline-flex justify-center items-center rounded">G</span>
+                        <span class="base-C p-1 w-6 h-6 inline-flex justify-center items-center rounded">C</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2 px-1 border-t border-slate-700 pt-4">
+                        <p class="text-slate-400 uppercase tracking-widest text-[10px]">Patient Mutated DNA (PAH Gene)</p>
+                        <span class="text-[9px] text-red-400 font-bold">NON-FUNCTIONAL</span>
+                    </div>
+                    <div class="flex space-x-1">
+                        <span class="base-C p-1 w-6 h-6 inline-flex justify-center items-center rounded">C</span>
+                        <span class="base-A p-1 w-6 h-6 inline-flex justify-center items-center rounded text-red-100 ring-2 ring-red-500">G</span>
+                        <span class="base-G p-1 w-6 h-6 inline-flex justify-center items-center rounded">G</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                        <span class="base-A p-1 w-6 h-6 inline-flex justify-center items-center rounded ring-2 ring-white">A</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="base-G p-1 w-6 h-6 inline-flex justify-center items-center rounded">G</span>
+                        <span class="base-C p-1 w-6 h-6 inline-flex justify-center items-center rounded">C</span>
+                        <span class="base-T p-1 w-6 h-6 inline-flex justify-center items-center rounded">T</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-1 gap-6">
+                    <div class="space-y-6">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <label class="block font-bold mb-3 text-sm text-blue-900">1. How many amino acids does the sequence shown (9 bases) code for?</label>
+                            <div class="flex gap-4">
+                                <input type="number" id="pku_q1" class="w-full max-w-[120px] p-2 border rounded" placeholder="?">
+                                <span class="text-xs text-slate-500 flex items-center italic">Hint: Triplets</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <label class="block font-bold mb-3 text-sm text-blue-900">2. Identify the specific type of mutation that has occurred in the PAH gene.</label>
+                            <select id="pku_q2" class="w-full p-2 border rounded bg-white">
+                                <option value="">-- Choose Mutation Type --</option>
+                                <option value="substitution">Substitution</option>
+                                <option value="insertion">Insertion</option>
+                                <option value="deletion">Deletion</option>
+                            </select>
+                        </div>
+
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <label class="block font-bold mb-3 text-sm text-blue-900">3. Explain how the mutation could cause the PAH enzyme not to work.</label>
+                            <textarea id="pku_q3" rows="4" class="w-full p-3 border rounded text-sm" placeholder="Write your explanation here..."></textarea>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-400 uppercase font-bold">Active Site</span>
+                                <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-400 uppercase font-bold">Shape</span>
+                                <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-400 uppercase font-bold">Sequence</span>
+                                <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-400 uppercase font-bold">Folding</span>
+                            </div>
+                        </div>
+
+                        <button onclick="checkPkuFull()" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg">Submit Progress Check</button>
+                        
+                        <div id="pku_full_feedback" class="p-4 rounded-lg border-2 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 py-10 bg-slate-200 text-center text-slate-500 text-sm">
+        <p>© 2023 AYA-EDUCATION.CO.UK - Interactive Science Resources</p>
+    </footer>
+
+    <script>
+        // --- LABELING ACTIVITY LOGIC ---
+        let selectedLabelElement = null;
+        const labels = document.querySelectorAll('.label-pill');
+        const dropZones = document.querySelectorAll('.drop-zone');
+
+        function assignLabel(zone, id, text) {
+            const targetId = zone.getAttribute('data-target');
+            if (id === targetId) {
+                zone.innerText = text;
+                zone.setAttribute('data-filled', id);
+                zone.classList.remove('incorrect', 'text-white', 'border-dashed');
+                zone.classList.add('correct', 'font-bold', 'border-solid');
+                const originalLabel = Array.from(labels).find(l => l.getAttribute('data-id') === id);
+                if (originalLabel) {
+                    originalLabel.classList.add('opacity-40');
+                    originalLabel.style.pointerEvents = 'none';
+                    originalLabel.classList.remove('ring-4', 'ring-blue-400');
+                }
+                selectedLabelElement = null;
+            } else {
+                const prevText = zone.innerText;
+                zone.innerText = "Try Again!";
+                zone.classList.add('incorrect');
+                setTimeout(() => {
+                    zone.innerText = prevText;
+                    zone.classList.remove('incorrect');
+                }, 1000);
+            }
+        }
+
+        labels.forEach(label => {
+            label.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', label.getAttribute('data-id'));
+                e.dataTransfer.setData('text/label', label.innerText);
+                selectedLabelElement = label;
+            });
+            label.addEventListener('click', () => {
+                labels.forEach(l => l.classList.remove('ring-4', 'ring-blue-400'));
+                label.classList.add('ring-4', 'ring-blue-400');
+                selectedLabelElement = label;
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const id = e.dataTransfer.getData('text/plain');
+                const text = e.dataTransfer.getData('text/label');
+                if (id && text) assignLabel(zone, id, text);
+            });
+            zone.addEventListener('click', () => {
+                if (selectedLabelElement) assignLabel(zone, selectedLabelElement.getAttribute('data-id'), selectedLabelElement.innerText);
+            });
+        });
+
+        function checkLabels() {
+            let correctCount = 0;
+            dropZones.forEach(zone => { if (zone.getAttribute('data-filled')) correctCount++; });
+            alert(`Progress: ${correctCount} of ${dropZones.length} correct.`);
+        }
+
+        function resetLabels() {
+            dropZones.forEach(zone => {
+                zone.innerText = "Drop Here";
+                zone.removeAttribute('data-filled');
+                zone.classList.remove('incorrect', 'correct', 'bg-blue-100', 'text-blue-700', 'border-blue-300', 'font-bold', 'border-solid', 'text-white');
+                zone.classList.add('border-dashed');
+            });
+            labels.forEach(l => {
+                l.classList.remove('opacity-40', 'ring-4', 'ring-blue-400');
+                l.style.pointerEvents = 'auto';
+            });
+            selectedLabelElement = null;
+        }
+
+        // --- SEQUENCING TASK LOGIC ---
+        const stagesData = [
+            { id: 1, text: "The double helix structure of the DNA unwinds, and a copy known as messenger RNA (mRNA) is made." },
+            { id: 2, text: "The mRNA moves out the nucleus into the cytoplasm and goes to the ribosome." },
+            { id: 3, text: "Carrier molecules known as transfer RNA (tRNA) brings amino acids floating in the cytoplasm that match the triplet codes on the mRNA." },
+            { id: 4, text: "The amino acids are joined to build up the protein molecule." }
+        ];
+
+        let scrambledOrder = [...stagesData].sort(() => Math.random() - 0.5);
+        let userOrder = [];
+
+        function renderSequence() {
+            const scrambledContainer = document.getElementById('scrambledStages');
+            const finalContainer = document.getElementById('finalOrder');
+            if(!scrambledContainer || !finalContainer) return;
+            scrambledContainer.innerHTML = '';
+            finalContainer.innerHTML = '';
+            scrambledOrder.forEach(stage => {
+                const div = document.createElement('div');
+                div.className = 'stage-item shadow-sm';
+                div.innerText = stage.text;
+                div.onclick = () => moveToFinal(stage.id);
+                scrambledContainer.appendChild(div);
+            });
+            userOrder.forEach((stage, index) => {
+                const div = document.createElement('div');
+                div.className = 'stage-item border-blue-400 bg-blue-50 shadow-sm flex items-center';
+                div.innerHTML = `<span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs mr-3 flex-shrink-0">${index + 1}</span> <span>${stage.text}</span>`;
+                div.onclick = () => moveToScrambled(stage.id);
+                finalContainer.appendChild(div);
+            });
+        }
+
+        function moveToFinal(id) {
+            const index = scrambledOrder.findIndex(s => s.id === id);
+            userOrder.push(scrambledOrder[index]);
+            scrambledOrder.splice(index, 1);
+            renderSequence();
+        }
+
+        function moveToScrambled(id) {
+            const index = userOrder.findIndex(s => s.id === id);
+            scrambledOrder.push(userOrder[index]);
+            userOrder.splice(index, 1);
+            renderSequence();
+        }
+
+        function checkSequence() {
+            const feedback = document.getElementById('sequenceFeedback');
+            feedback.classList.remove('hidden');
+            if (userOrder.length < 4) {
+                feedback.innerText = "Please arrange all four steps first.";
+                feedback.className = "mt-4 text-center font-bold text-amber-600";
+                return;
+            }
+            const isCorrect = userOrder.every((stage, idx) => stage.id === (idx + 1));
+            if (isCorrect) {
+                feedback.innerText = "Correct! The sequence accurately represents Transcription and Translation.";
+                feedback.className = "mt-4 text-center font-bold text-green-600";
+            } else {
+                feedback.innerText = "Incorrect order. Remember: mRNA is made in the nucleus before moving to the ribosome.";
+                feedback.className = "mt-4 text-center font-bold text-red-600";
+            }
+        }
+
+        function resetSequence() {
+            scrambledOrder = [...stagesData].sort(() => Math.random() - 0.5);
+            userOrder = [];
+            const feedback = document.getElementById('sequenceFeedback');
+            if(feedback) feedback.classList.add('hidden');
+            renderSequence();
+        }
+
+        // --- PKU LOGIC ---
+        function checkPkuFull() {
+            const q1 = document.getElementById('pku_q1').value;
+            const q2 = document.getElementById('pku_q2').value;
+            const q3 = document.getElementById('pku_q3').value.toLowerCase();
+            const feedbackBox = document.getElementById('pku_full_feedback');
+            
+            feedbackBox.classList.remove('hidden');
+            let feedbackHtml = "<h4 class='font-bold mb-2'>Feedback Summary:</h4><ul class='space-y-2 text-sm'>";
+            let allCorrect = true;
+
+            if (q1 == 3) {
+                feedbackHtml += "<li class='text-green-600 font-medium'>✅ Q1: Correct! 9 bases ÷ 3 = 3 amino acids.</li>";
+            } else {
+                feedbackHtml += "<li class='text-red-600'>❌ Q1: Incorrect. Each triplet (3 bases) codes for 1 amino acid.</li>";
+                allCorrect = false;
+            }
+
+            if (q2 === "substitution") {
+                feedbackHtml += "<li class='text-green-600 font-medium'>✅ Q2: Correct! A base was swapped (substituted).</li>";
+            } else {
+                feedbackHtml += "<li class='text-red-600'>❌ Q2: Incorrect. A base was swapped, not added or removed.</li>";
+                allCorrect = false;
+            }
+
+            const keywords = ['shape', 'fold', 'active site', 'sequence'];
+            const foundKeywords = keywords.filter(k => q3.includes(k));
+            
+            if (foundKeywords.length >= 3) {
+                feedbackHtml += "<li class='text-green-600 font-medium'>✅ Q3: Excellent explanation! You connected the sequence change to protein folding and the active site.</li>";
+            } else if (foundKeywords.length > 0) {
+                feedbackHtml += `<li class='text-amber-600'>⚠️ Q3: Good start. Try to include terms like: ${keywords.filter(k => !foundKeywords.includes(k)).join(', ')}.</li>`;
+                allCorrect = false;
+            } else {
+                feedbackHtml += "<li class='text-red-600'>❌ Q3: Your explanation needs more detail. Explain how changing the DNA sequence changes the protein's final shape.</li>";
+                allCorrect = false;
+            }
+
+            feedbackHtml += "</ul>";
+            feedbackBox.innerHTML = feedbackHtml;
+            feedbackBox.className = `p-4 rounded-lg border-2 mt-4 ${allCorrect ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`;
+        }
+
+        window.onload = renderSequence;
+    </script>
+</body>
+</html>
